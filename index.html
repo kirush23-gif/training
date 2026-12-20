@@ -659,5 +659,6 @@ function installApp(){if(!deferredPrompt){toast('Открой меню брау�
 function init(){initProfiles();load();applyTheme();if(state.current){const today=new Date().toISOString().slice(0,10);const started=new Date(state.current.startedAt).toISOString().slice(0,10);if(today===started&&WORKOUTS.find(w=>w.id===state.current.workoutId)){renderWorkout();showView('workout')}else{state.current=null;save()}}if(!document.querySelector('.view.active'))showView('home');if('serviceWorker'in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').catch(()=>{})}setTimeout(checkInactivity,1500)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 </script>
+<script src="./fix.js"></script>
 </body>
 </html>
